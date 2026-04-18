@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Latihan Web</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            padding: 50px;
+        }
+
+        #box {
+            width: 200px;
+            height: 200px;
+            margin: 20px auto;
+            background-color: lightblue;
+        }
+
+        input {
+            padding: 8px;
+            margin: 5px;
+        }
+
+        button {
+            padding: 10px;
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Latihan Interaktif</h1>
+
+    <!-- INPUT -->
+    <input type="text" id="nama" placeholder="Masukkan Nama">
+    <input type="number" id="absen" placeholder="No Absen">
+
+    <div id="box"></div>
+
+    <p id="output">Klik tombol di bawah</p>
+
+    <button onclick="ubahTeks()">Ubah Teks</button>
+    <button onclick="ubahWarna()">Ubah Warna</button>
+    <button onclick="tampilWaktu()">Tampilkan Waktu</button>
+
+ <script>
+    function ubahTeks() {
+        // 1. Ambil nilai dari input nama dan absen
+        const nama = document.getElementById('nama').value;
+        const absen = document.getElementById('absen').value;
+        
+        // 2. Ambil elemen paragraf output
+        const output = document.getElementById('output');
+
+        // 3. Cek apakah input kosong atau tidak
+        if (nama && absen) {
+            output.innerText = "Halo, " + nama + " (Absen: " + absen + ")";
+        } else {
+            alert("Harap isi nama dan nomor absen!");
+        }
+    }
+
+    function ubahWarna() {
+        const box = document.getElementById('box');
+        
+        // Membuat warna acak (Hexadecimal)
+        const warnaAcak = '#' + Math.floor(Math.random()*16777215).toString(16);
+        
+        // Ubah warna latar belakang box
+        box.style.backgroundColor = warnaAcak;
+    }
+
+    function tampilWaktu() {
+        const output = document.getElementById('output');
+        const sekarang = new Date();
+        
+        // Menampilkan jam, menit, dan detik
+        const waktu = sekarang.toLocaleTimeString('id-ID');
+        
+        output.innerText = "Waktu saat ini: " + waktu;
+    }
+</script>
